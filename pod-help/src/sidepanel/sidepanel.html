@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pod Help Side Panel</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="sp-shell">
+    <header class="sp-header">
+      <div class="sp-brand">
+        <img src="../../assets/icon32.png" alt="Pod Help" class="sp-logo" />
+        <div>
+          <h1>Pod Help</h1>
+          <span class="sp-sub">Side-by-Side Trimmer</span>
+        </div>
+      </div>
+      <span id="spBadge" class="sp-badge">IDLE</span>
+    </header>
+
+    <div id="spIdle" class="sp-card sp-idle">
+      <h2>Watch a YouTube video</h2>
+      <p>
+        Navigate to any YouTube video tab to pick <strong>From where → To where</strong> and download trimmed clips right beside the video.
+      </p>
+      <button id="spOpenYt" class="sp-primary-btn" type="button">Open YouTube</button>
+    </div>
+
+    <div id="spWatch" class="sp-main hidden">
+      <section class="sp-card">
+        <div id="spTitle" class="sp-video-title">Loading video...</div>
+        <div class="sp-meta-row">
+          <span id="spClock" class="mono">00:00 / 00:00</span>
+          <span id="spRes" class="sp-pill">HD</span>
+        </div>
+        <label class="sp-switch-row">
+          <span>Also show panel on YouTube page</span>
+          <input id="spInPageToggle" type="checkbox" />
+        </label>
+      </section>
+
+      <section class="sp-card">
+        <div class="sp-section-label">Where to Where</div>
+        <div class="sp-range-grid">
+          <div class="sp-time-box from">
+            <div class="sp-box-head">
+              <span>FROM</span>
+              <button id="spJumpFrom" class="sp-link" type="button">Jump</button>
+            </div>
+            <input id="spFromInput" class="sp-input mono" type="text" value="00:00" />
+            <button id="spNowFrom" class="sp-now-btn teal" type="button">Set Current Time</button>
+          </div>
+          <div class="sp-time-box to">
+            <div class="sp-box-head">
+              <span>TO</span>
+              <button id="spJumpTo" class="sp-link" type="button">Jump</button>
+            </div>
+            <input id="spToInput" class="sp-input mono" type="text" value="00:30" />
+            <button id="spNowTo" class="sp-now-btn coral" type="button">Set Current Time</button>
+          </div>
+        </div>
+
+        <div class="sp-summary-row">
+          <div>
+            <small>Clip Length</small>
+            <strong id="spClipLen" class="mono">00:30</strong>
+          </div>
+          <div class="sp-row-btns">
+            <button id="spPreviewBtn" class="sp-sec-btn" type="button">Preview</button>
+            <button id="spSaveMomentBtn" class="sp-sec-btn" type="button">+ Moment</button>
+          </div>
+        </div>
+
+        <button id="spDownloadBtn" class="sp-primary-btn" type="button">Trim &amp; Download Clip</button>
+
+        <div id="spProgressBox" class="sp-progress hidden">
+          <div class="sp-progress-top">
+            <span id="spPct">0%</span>
+            <span id="spTimer" class="mono">00:00 / 00:30</span>
+          </div>
+          <div class="sp-bar-bg">
+            <div id="spBarFill" class="sp-bar-fill"></div>
+          </div>
+          <div id="spRecStatus" class="sp-rec-status">Capturing...</div>
+          <div class="sp-rec-actions">
+            <button id="spStopSaveBtn" class="sp-stop-btn" type="button">Stop &amp; Save Now</button>
+            <button id="spCancelBtn" class="sp-cancel-btn" type="button">Cancel</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="spMomentsCard" class="sp-card hidden">
+        <div class="sp-section-label">Saved Moments</div>
+        <ul id="spMomentsList" class="sp-list"></ul>
+      </section>
+    </div>
+
+    <section id="spHistoryCard" class="sp-card hidden">
+      <div class="sp-section-label">Recent Downloads</div>
+      <ul id="spHistoryList" class="sp-list"></ul>
+    </section>
+
+    <div id="spError" class="sp-error hidden"></div>
+  </div>
+
+  <script src="../shared/timecode.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

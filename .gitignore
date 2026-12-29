@@ -1,0 +1,5 @@
+# Local extracted duplicate & OS files
+YouTube Trimmer/
+.DS_Store
+Thumbs.db
+node_modules/

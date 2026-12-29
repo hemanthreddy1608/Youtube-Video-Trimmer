@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pod Help</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="../../assets/icon32.png" alt="Pod Help" class="logo" />
+        <div>
+          <h1>Pod Help</h1>
+          <p class="subtitle">YouTube Clip Trimmer</p>
+        </div>
+      </div>
+      <span id="statusBadge" class="badge">OFF</span>
+    </header>
+
+    <section id="watchSection" class="card hidden">
+      <div class="video-info">
+        <div id="videoTitle" class="video-title">Watching YouTube video</div>
+        <div class="video-meta">
+          <span id="videoTime" class="mono">00:00 / 00:00</span>
+          <span id="videoRange" class="range-pill mono">00:00 → 00:30</span>
+        </div>
+      </div>
+
+      <button id="togglePanelBtn" class="primary-toggle" type="button">
+        Turn On Beside Video
+      </button>
+
+      <div class="quick-grid">
+        <button id="setFromNowBtn" class="btn-secondary" type="button">From = Now</button>
+        <button id="setToNowBtn" class="btn-secondary" type="button">To = Now</button>
+      </div>
+
+      <button id="trimNowBtn" class="btn-accent" type="button">
+        Trim &amp; Download Clip
+      </button>
+
+      <div id="recordingNotice" class="rec-notice hidden">
+        <span id="recNoticeText">Capturing clip...</span>
+        <button id="stopRecBtn" class="btn-mini" type="button">Stop &amp; Save</button>
+      </div>
+
+      <button id="openSidePanelBtn" class="btn-ghost" type="button">
+        Open in Chrome Side Panel
+      </button>
+    </section>
+
+    <section id="nonWatchSection" class="card empty-card">
+      <div class="empty-title">No YouTube video open</div>
+      <p class="empty-desc">
+        Open any YouTube video and turn on <strong>Pod Help</strong> to pick
+        <strong>From where → To where</strong> beside the video and download trimmed clips.
+      </p>
+      <div class="empty-actions">
+        <button id="openYoutubeBtn" class="primary-toggle" type="button">Open YouTube</button>
+        <button id="openSidePanelIdleBtn" class="btn-ghost" type="button">Open Side Panel</button>
+      </div>
+    </section>
+
+    <section class="card settings-card">
+      <div class="section-title">Preferences</div>
+      <label class="switch-row">
+        <span>Auto-show beside YouTube videos</span>
+        <input id="autoOpenToggle" type="checkbox" />
+      </label>
+      <div class="select-grid">
+        <label class="field">
+          <span>Format</span>
+          <select id="formatSelect">
+            <option value="auto">Auto (MP4/WebM)</option>
+            <option value="mp4">MP4 (H.264)</option>
+            <option value="webm">WebM (VP9)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Quality</span>
+          <select id="bitrateSelect">
+            <option value="8">High (8 Mbps)</option>
+            <option value="6">Balanced (6 Mbps)</option>
+            <option value="2.5">Compact (2.5 Mbps)</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section id="historySection" class="card hidden">
+      <div class="section-title">Recent Trimmed Clips</div>
+      <ul id="historyList" class="history-list"></ul>
+    </section>
+
+    <div id="errorBar" class="error-bar hidden"></div>
+  </div>
+
+  <script src="../shared/timecode.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
